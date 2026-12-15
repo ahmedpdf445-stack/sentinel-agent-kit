@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-agent-kit"
+version = "0.1.0"
+description = "Agent pipelines that countersign an answer or refuse it."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Ahmed Emad" }]
+keywords = ["agents", "pipelines", "guardrails", "refusal", "audit"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+]
+
+[project.urls]
+Homepage = "https://github.com/ahmedpdf445-stack/sentinel-agent-kit"
