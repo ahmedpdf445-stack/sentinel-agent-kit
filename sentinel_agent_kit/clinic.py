@@ -94,6 +94,7 @@ def handle(message: str, model: ScriptedModel, booking_table: Optional[Dict[str,
                 trace=trace,
                 status="escalated",
                 value={"intent": intent, "draft": None, "needs_human": True, "sent": False},
+                tokens=trace.tokens(),
             )
 
         if intent == "booking":
@@ -106,6 +107,7 @@ def handle(message: str, model: ScriptedModel, booking_table: Optional[Dict[str,
                     trace=trace,
                     status="escalated",
                     value={"intent": intent, "date": date, "draft": None, "needs_human": True, "sent": False},
+                    tokens=trace.tokens(),
                 )
             draft = (model.reply("draft", "drafter") or {}).get("text", "")
             trace.record(
@@ -126,6 +128,7 @@ def handle(message: str, model: ScriptedModel, booking_table: Optional[Dict[str,
                 trace=trace,
                 status="escalated",
                 value={"intent": intent, "draft": None, "needs_human": True, "sent": False},
+                tokens=trace.tokens(),
             )
 
         problems = guard(draft, date if intent == "booking" else "", table)
