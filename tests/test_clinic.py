@@ -82,7 +82,7 @@ class NothingIsSent(unittest.TestCase):
 
 class Regression(unittest.TestCase):
     def test_invoice_number_is_not_clinical_substring(self):
-        """The first version read "invoice number" as the clinical term "numb" and refused a billing reply."""
+        """A substring test reads "invoice number" as the clinical term "numb"; whole words do not."""
         self.assertEqual(clinic.clinical_hits("Could you send the invoice number so I can check it?"), [])
         self.assertEqual(clinic.clinical_hits("My face still feels numb on one side."), ["numb"])
 

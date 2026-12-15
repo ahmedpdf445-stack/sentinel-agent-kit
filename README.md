@@ -2,7 +2,7 @@
 
 Agent pipelines that countersign an answer or refuse it.
 
-A run produces either a value a critic has signed off on, or a refusal that names the reason and prints the trace of which agent did what. There is no third outcome, and no silent guess.
+A run ends one of three ways: a value a critic has signed off on, a refusal that names the reason, or an abort when it runs past its budget. Every ending prints the trace of which agent did what, and no ending is a silent guess.
 
 Two worked pipelines ship in the box. Both are Python 3, standard library only, no API key, no network, no install step.
 
@@ -10,7 +10,7 @@ Two worked pipelines ship in the box. Both are Python 3, standard library only, 
 
 A pipeline that always returns an answer is not a pipeline. It is a guess with extra steps.
 
-This kit gives every run three possible endings, and makes the third one honest:
+This kit gives every run three possible endings, and makes the ones that are not an answer just as explicit:
 
 - `ok`: a value the critic countersigned.
 - `refused`: the run stopped, and the refusal carries a code, the agent that stopped it, and the reason.
@@ -84,9 +84,9 @@ These are the parts that are thin, in the same plain language as the feature lis
 
 ## The bug that stayed
 
-The first version of the clinic guard checked clinical words with a substring test. It read `invoice number` as the clinical term `numb`, and refused a perfectly ordinary billing reply.
+A substring test for clinical words reads `invoice number` as the clinical term `numb`, and refuses a perfectly ordinary billing reply.
 
-The fix is a whole-word pattern. The regression test is named after the bug: `test_invoice_number_is_not_clinical_substring`. It is in the repo because a buyer should be able to see what catching something like that looks like here, rather than take it on trust.
+The guard here matches whole words, so `numb` is caught and `number` is not. The regression test is named after that trap: `test_invoice_number_is_not_clinical_substring`. It is in the repo because a buyer should be able to see what catching something like that looks like here, rather than take it on trust.
 
 ## Layout
 
