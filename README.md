@@ -1,5 +1,7 @@
 # Sentinel Agent Kit
 
+> **Note:** the current version of these pipelines is [Nundor/agent-pipelines](https://github.com/Nundor/agent-pipelines).
+
 Agent pipelines that countersign an answer or refuse it.
 
 A run ends one of three ways: a value a critic has signed off on, a refusal that names the reason, or an abort when it runs past its budget. Every ending prints the trace of which agent did what, and no ending is a silent guess.
