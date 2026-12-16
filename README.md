@@ -1,6 +1,6 @@
 # Sentinel Agent Kit
 
-> **Note:** the current version of these pipelines is [Nundor/agent-pipelines](https://github.com/Nundor/agent-pipelines).
+> **Note:** the current version of these pipelines is [zarvadon/agent-pipelines](https://github.com/zarvadon/agent-pipelines).
 
 Agent pipelines that countersign an answer or refuse it.
 
